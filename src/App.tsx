@@ -76,6 +76,7 @@ type NavigationItem = {
 };
 
 const moreNavItems: NavigationItem[] = [
+  { id: 'skills', label: 'Skills', icon: 'sparkles' },
   { id: 'certificates', label: 'Credentials', icon: 'graduation-cap' },
   { id: 'systems', label: 'Systems Atlas', icon: 'layers' },
   { id: 'blog', label: 'Writing', icon: 'book-open' },
@@ -287,9 +288,8 @@ export default function App() {
   }, [activeSection]);
 
   const navItems: NavigationItem[] = [
-    { id: 'portfolio', label: 'Work', icon: 'layout' },
+    { id: 'portfolio', label: 'Projects', icon: 'layout' },
     { id: 'experience', label: 'Experience', icon: 'briefcase' },
-    { id: 'skills', label: 'Skills', icon: 'sparkles' },
     { id: 'about', label: 'About', icon: 'user' },
   ];
 
