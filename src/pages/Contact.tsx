@@ -141,6 +141,10 @@ const ContactPage: React.FC = () => {
         <span className="landing-section-index">/ contact</span>
         <h1>Have a project or question?</h1>
         <p>Get in touch about a product idea, a frontend or backend build, delivery workflows, secure engineering, collaboration, or career opportunities.</p>
+        <div className="mt-5 flex flex-wrap gap-4">
+          <a href="/book" className="landing-text-link">Book a call <Icon name="arrow-up-right" size={16} /></a>
+          <a href="/assets/Guuleed-Maxamuud-Awabdi-CV.pdf" target="_blank" rel="noreferrer" className="landing-text-link">View CV <Icon name="file-text" size={16} /></a>
+        </div>
       </header>
       <div className="contact-form-panel lg:col-span-2 lg:row-span-3">
         <h2 className="contact-panel-heading">Send a message</h2>

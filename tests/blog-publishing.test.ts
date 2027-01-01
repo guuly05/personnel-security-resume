@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BLOG_POSTS } from '../src/blog/posts.ts';
 import { LATEST_POST } from '../src/blog/latestPost.ts';
+import { FEATURED_POST } from '../src/blog/featuredPost.ts';
 
 function assertIsoDate(value: string, field: string, slug: string) {
   assert.match(value, /^\d{4}-\d{2}-\d{2}$/, `${slug}: ${field} must use YYYY-MM-DD`);
@@ -49,4 +50,12 @@ test('featured note matches the newest published post', () => {
     { slug: newestPost.slug, title: newestPost.title, date: newestPost.date },
     'homepage featured-note data must stay in sync with the blog catalog',
   );
+});
+
+test('homepage editorial selection matches a published post', () => {
+  const post = BLOG_POSTS.find((entry) => entry.slug === FEATURED_POST.slug);
+  assert.ok(post, 'featured writing must link to a published post');
+  assert.equal(FEATURED_POST.title, post.title);
+  assert.equal(FEATURED_POST.date, post.date);
+  assert.ok(FEATURED_POST.subtitle.trim());
 });
