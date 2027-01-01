@@ -1,13 +1,13 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../constants.ts';
 import { Icon } from '../components/Icon.tsx';
-import { LATEST_POST } from '../blog/latestPost.ts';
+import { FEATURED_POST } from '../blog/featuredPost.ts';
 import { formatBlogDate } from '../blog/formatBlogDate.ts';
 import { CASE_STUDIES } from '../data/caseStudies.ts';
 
 const featuredStudy = CASE_STUDIES[0];
 const supportingStudies = CASE_STUDIES.slice(1, 3);
-const latestPost = LATEST_POST;
+const featuredPost = FEATURED_POST;
 
 const clientQuote = {
   quote: 'I liked that Guuleed took time to understand our business. The website brings our products and services together in one place and gives customers a clear way to reach us.',
@@ -16,10 +16,10 @@ const clientQuote = {
 };
 
 const proofPoints = [
-  { value: 'SO / EN', label: 'Somali and English' },
+  { value: '2 languages', label: 'Somali and English' },
   { value: '4 roles', label: 'patient and clinic workflows' },
-  { value: 'PWA', label: 'responsive installable app' },
-  { value: 'RLS', label: 'clinic scoped data access' },
+  { value: 'Installable', label: 'responsive web app' },
+  { value: 'Prototype', label: 'requests do not book real care' },
 ];
 
 const HomePage: React.FC = () => (
@@ -34,12 +34,12 @@ const HomePage: React.FC = () => (
         <p className="landing-availability"><span /> Open to full-stack roles · Remote ready</p>
 
         <h1 className="landing-title" id="landing-title">
-          I build secure, production-ready products.
+          Full-stack developer building useful web products.
         </h1>
 
         <p className="landing-lede">
-          I turn business needs into reliable web apps, working across React and TypeScript, APIs,
-          deployment, and practical application security.
+          I turn business needs into reliable web apps, from responsive interfaces to APIs and
+          deployment. Explore the products I’ve built and the decisions behind them.
         </p>
 
         <div className="landing-actions">
@@ -49,6 +49,7 @@ const HomePage: React.FC = () => (
           <a href="/assets/Guuleed-Maxamuud-Awabdi-CV.pdf" target="_blank" rel="noreferrer" className="landing-button landing-button-secondary">
             Download CV <Icon name="file-text" size={16} />
           </a>
+          <a href="/contact" className="landing-text-link">Contact me <Icon name="arrow-right" size={16} /></a>
         </div>
 
         <div className="landing-skill-line" aria-label="Core strengths">
@@ -138,14 +139,14 @@ const HomePage: React.FC = () => (
       </figure>
     </section>
 
-    {latestPost && (
+    {featuredPost && (
       <section className="landing-latest-note" aria-labelledby="landing-note-title">
         <div>
-          <span className="landing-section-index">From the notebook · {formatBlogDate(latestPost.date)}</span>
-          <h2 id="landing-note-title">{latestPost.title}</h2>
-          <p>{latestPost.subtitle}</p>
+          <span className="landing-section-index">Featured writing · {formatBlogDate(featuredPost.date)}</span>
+          <h2 id="landing-note-title">{featuredPost.title}</h2>
+          <p>{featuredPost.subtitle}</p>
         </div>
-        <a href={`/blog/${latestPost.slug}`} className="landing-text-link">Read the note <Icon name="arrow-up-right" size={16} /></a>
+        <a href={`/blog/${featuredPost.slug}`} className="landing-text-link">Read the note <Icon name="arrow-up-right" size={16} /></a>
       </section>
     )}
 
