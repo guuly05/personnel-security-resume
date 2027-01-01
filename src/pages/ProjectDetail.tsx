@@ -27,6 +27,21 @@ const DetailLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h3 className="mb-2 text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--color-text-muted)]">{children}</h3>
 );
 
+const projectSummaries: Record<string, { problem: string; outcome: string }> = {
+  daryeelpass: {
+    problem: 'Clinic information in Hargeisa can be scattered across several sources. The prototype brings discovery and request workflows into one place.',
+    outcome: 'A runnable Somali and English clinic directory and request prototype for four roles. Requests do not book real appointments.',
+  },
+  'samaale-general-trading': {
+    problem: 'Buyers needed a clearer way to explore a regional distributor’s products, branches, and logistics services.',
+    outcome: 'A live bilingual website with 27+ products, seven branch locations, four logistics offerings, and direct inquiry options.',
+  },
+  'portfolio-platform': {
+    problem: 'A resume alone could not show the work behind the projects or give visitors a convenient way to get in touch.',
+    outcome: 'A live portfolio with searchable writing, contact forms, calendar booking, and public project pages.',
+  },
+};
+
 const ArchitectureDiagram: React.FC<{ detail: ProjectDetail }> = ({ detail }) => (
   <div className="space-y-5">
     <p className="max-w-4xl text-sm leading-relaxed text-[var(--color-text-muted)]">{detail.architectureSummary}</p>
@@ -100,6 +115,7 @@ const ProjectDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
   const study = CASE_STUDIES.find((entry) => entry.id === slug);
   const detail = study ? PROJECT_DETAILS[study.id] : undefined;
   const timelineEntry = study ? timelineEntryForProject(study.id) : undefined;
+  const summary = study ? projectSummaries[study.id] : undefined;
 
   if (!study || !detail) {
     return (
@@ -136,6 +152,23 @@ const ProjectDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
           {timelineEntry && <p className="mt-4 max-w-3xl border-l-2 border-[var(--accent)]/50 pl-4 text-sm leading-relaxed text-[var(--color-text-muted)]">{timelineEntry.description}</p>}
         </div>
       </header>
+
+      <section className="surface-card p-6 sm:p-8" aria-labelledby="project-brief-title">
+        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--accent)]">At a glance</p>
+        <h2 id="project-brief-title" className="mb-5 text-2xl font-bold tracking-tight">The project brief</h2>
+        <dl className="grid gap-5 md:grid-cols-3">
+          {[
+            { label: 'The problem', value: summary?.problem ?? study.challenge },
+            { label: 'My contribution', value: `${study.role}. ${study.collaboration}` },
+            { label: 'The outcome', value: summary?.outcome ?? study.outcome },
+          ].map((item) => (
+            <div key={item.label}>
+              <dt className="mb-2 text-sm font-bold">{item.label}</dt>
+              <dd className="text-sm leading-relaxed text-[var(--color-text-muted)]">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
         {detail.results.map((result) => (
@@ -268,6 +301,7 @@ const ProjectDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
       </section>
 
       <div className="flex flex-wrap gap-3 border-t border-[var(--border)] pt-6">
+        <a href="/contact" className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition-colors hover:opacity-90"><Icon name="mail" size={15} /> Discuss a project</a>
         {study.liveUrl && <a href={study.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition-colors hover:opacity-90"><Icon name="arrow-up-right" size={15} /> See live deployment</a>}
         <a href="/portfolio" className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--accent)]/50"><Icon name="layout" size={15} /> More projects</a>
       </div>
